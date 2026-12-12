@@ -9,6 +9,7 @@ Two variants for every Node.js line:
 | --- | --- | --- | --- |
 | Alpine | `node:<version>-alpine3.25` | musl | ~105 MB |
 | Bookworm | `node:<version>-bookworm-slim` | glibc | ~129 MB |
+| Full | `node:<version>` (Debian) | glibc | ~432–472 MB |
 
 ## Supported tags and respective Dockerfile links
 
@@ -22,16 +23,19 @@ Multi-arch: `linux/amd64`, `linux/arm64`.
 
 * `26.15.0`, `26.15.0-alpine`, `26.15`, `26.15-alpine`, `26`, `26-alpine`, `lts`, `lts-alpine`, `latest`, `alpine` — Alpine 3.25, 104.7 MB compressed per arch
 * `26.15.0-bookworm`, `26.15-bookworm`, `26-bookworm`, `lts-bookworm` — Debian 12 bookworm-slim, 129.0 MB compressed per arch
+* `26.15.0-full`, `26.15-full`, `26-full`, `lts-full` — Debian 13 trixie (full), 472.3 MB compressed per arch
 
 ### Node.js 24 — maintenance LTS (24.24.0)
 
 * `24.24.0`, `24.24.0-alpine`, `24.24`, `24.24-alpine`, `24`, `24-alpine` — Alpine 3.25, 104.6 MB compressed per arch
 * `24.24.0-bookworm`, `24.24-bookworm`, `24-bookworm` — Debian 12 bookworm-slim, 125.5 MB compressed per arch
+* `24.24.0-full`, `24.24-full`, `24-full` — Debian 12 bookworm (full), 434.0 MB compressed per arch
 
 ### Node.js 22 — maintenance LTS (22.24.0)
 
 * `22.24.0`, `22.24.0-alpine`, `22.24`, `22.24-alpine`, `22`, `22-alpine` — Alpine 3.25, 103.4 MB compressed per arch
 * `22.24.0-bookworm`, `22.24-bookworm`, `22-bookworm` — Debian 12 bookworm-slim, 124.2 MB compressed per arch
+* `22.24.0-full`, `22.24-full`, `22-full` — Debian 12 bookworm (full), 432.4 MB compressed per arch
 
 ### All tags
 
@@ -46,18 +50,28 @@ Multi-arch: `linux/amd64`, `linux/arm64`.
 | `26.15-bookworm` | 26.15.0 | 1.4.5 | bookworm-slim | 129.0 MB | amd64, arm64 |
 | `26-bookworm` | 26.15.0 | 1.4.5 | bookworm-slim | 129.0 MB | amd64, arm64 |
 | `lts-bookworm` | 26.15.0 | 1.4.5 | bookworm-slim | 129.0 MB | amd64, arm64 |
+| `26.15.0-full` | 26.15.0 | 1.4.5 | trixie (full) | 472.3 MB | amd64, arm64 |
+| `26.15-full` | 26.15.0 | 1.4.5 | trixie (full) | 472.3 MB | amd64, arm64 |
+| `26-full` | 26.15.0 | 1.4.5 | trixie (full) | 472.3 MB | amd64, arm64 |
+| `lts-full` | 26.15.0 | 1.4.5 | trixie (full) | 472.3 MB | amd64, arm64 |
 | `24.24.0`, `24.24.0-alpine` | 24.24.0 | 1.4.5 | Alpine 3.25 | 104.6 MB | amd64, arm64 |
 | `24.24`, `24.24-alpine` | 24.24.0 | 1.4.5 | Alpine 3.25 | 104.6 MB | amd64, arm64 |
 | `24`, `24-alpine` | 24.24.0 | 1.4.5 | Alpine 3.25 | 104.6 MB | amd64, arm64 |
 | `24.24.0-bookworm` | 24.24.0 | 1.4.5 | bookworm-slim | 125.5 MB | amd64, arm64 |
 | `24.24-bookworm` | 24.24.0 | 1.4.5 | bookworm-slim | 125.5 MB | amd64, arm64 |
 | `24-bookworm` | 24.24.0 | 1.4.5 | bookworm-slim | 125.5 MB | amd64, arm64 |
+| `24.24.0-full` | 24.24.0 | 1.4.5 | bookworm (full) | 434.0 MB | amd64, arm64 |
+| `24.24-full` | 24.24.0 | 1.4.5 | bookworm (full) | 434.0 MB | amd64, arm64 |
+| `24-full` | 24.24.0 | 1.4.5 | bookworm (full) | 434.0 MB | amd64, arm64 |
 | `22.24.0`, `22.24.0-alpine` | 22.24.0 | 1.4.5 | Alpine 3.25 | 103.4 MB | amd64, arm64 |
 | `22.24`, `22.24-alpine` | 22.24.0 | 1.4.5 | Alpine 3.25 | 103.4 MB | amd64, arm64 |
 | `22`, `22-alpine` | 22.24.0 | 1.4.5 | Alpine 3.25 | 103.4 MB | amd64, arm64 |
 | `22.24.0-bookworm` | 22.24.0 | 1.4.5 | bookworm-slim | 124.2 MB | amd64, arm64 |
 | `22.24-bookworm` | 22.24.0 | 1.4.5 | bookworm-slim | 124.2 MB | amd64, arm64 |
 | `22-bookworm` | 22.24.0 | 1.4.5 | bookworm-slim | 124.2 MB | amd64, arm64 |
+| `22.24.0-full` | 22.24.0 | 1.4.5 | bookworm (full) | 432.4 MB | amd64, arm64 |
+| `22.24-full` | 22.24.0 | 1.4.5 | bookworm (full) | 432.4 MB | amd64, arm64 |
+| `22-full` | 22.24.0 | 1.4.5 | bookworm (full) | 432.4 MB | amd64, arm64 |
 
 Unsuffixed tags (`26`, `latest`, `lts`) point at the Alpine variant. Tags
 carrying `-alpine` are the same images as their unsuffixed counterparts, kept
@@ -83,15 +97,22 @@ This image is built the other way around: start from the official `node` image,
 copy the Bun binary out of the official `oven/bun` image, and stop there. No
 install script, no `unzip`, no build toolchain, no second package manager. The
 result keeps the exact `node` entrypoint, user, environment and library set, and
-adds roughly 45 MB for Bun.
+adds Bun for roughly 45 MB over the same base (58.6 MB to 104.7 MB compressed
+on Alpine).
 
 Why it is small:
 
 | Image | Compressed |
 | --- | --- |
-| `node:26` (full Debian, what the old `node-bun` tags were built on) | 479 MB |
+| `node-bun:26.5.0` (the previous `latest`: full Debian + `curl \| bash` Bun) | 457 MB |
+| `node-bun:26-full` | 472 MB |
 | `node-bun:26-bookworm` | 129 MB |
 | `node-bun:26` / `latest` | 105 MB |
+
+The `-full` variant is the same kind of image as the old tags, so it is not
+smaller: it exists for people who need the stock Debian build image. The only
+gain there is that Bun is copied in instead of installed with `curl | bash`,
+and the base moved from Node.js 26.5.0 to 26.15.0.
 
 Compressed sizes are per architecture, as measured on the amd64 image. The
 figures on the Docker Hub tags page are the sum over every architecture in the
@@ -164,6 +185,15 @@ Alpine has no `git`, `bash`, `curl` or compiler. Add what you need explicitly:
 RUN apk add --no-cache git
 ```
 
+### `node-bun:<version>-full`
+
+The stock `node:<version>` image, only with `bun` added: full Debian (trixie for
+26, bookworm for 22 and 24), including gcc, g++, make, git, curl and python3.
+The largest variant at 432–472 MB per architecture. Pick it when the build
+toolchain has to live in the same image as the runtimes; otherwise `-bookworm`
+is equivalent for most native modules, and a plain `node:<version>` build stage
+is cheaper.
+
 ### `node-bun:<version>-bookworm`
 
 Debian 12 bookworm-slim, glibc. Pick this when a native module is published only
@@ -192,15 +222,16 @@ Changes to be aware of:
 
 | | Old tags | This image |
 | --- | --- | --- |
-| Base | `node:<v>` (Debian, full) | `node:<v>-alpine3.25` or `-bookworm-slim` |
+| Base | `node:<v>` (Debian, full) | `node:<v>-alpine3.25`, `-bookworm-slim`, or the identical `<v>-full` |
 | Bun install | `curl \| bash` into `/root/.bun` | binary copied to `/usr/local/bin` |
 | `PATH` | `/root/.bun/bin` prepended | default `PATH`, `/usr/local/bin` |
 | Toolchain | gcc, g++, make, git, curl | none; add with `apk` / `apt-get` |
-| Size | 479 MB | 105 MB (Alpine), 129 MB (bookworm) |
+| Size | 457 MB | 105 MB (Alpine), 129 MB (bookworm), 472 MB (`-full`) |
 
 If you were relying on the bundled compilers, `python3`, `git` or `curl`, use
-`-bookworm` and install them, or use the official `node:<v>` image for the build
-stage and this image for the runtime stage.
+`-full` — it is the stock `node` image with Bun added, so those tools are all
+there. `-bookworm` plus `apt-get install` gives you the same tools on a smaller
+base, and a plain `node:<v>` build stage is cheaper still.
 
 If you were relying on a prebuilt glibc native binary (some `sharp`, `prisma`,
 `bcrypt`, `canvas` versions), use the `-bookworm` variant — the Alpine variant

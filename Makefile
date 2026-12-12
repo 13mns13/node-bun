@@ -11,7 +11,7 @@ TARGET := node$(NODE_MAJOR)-$(FLAVOR)
 ifeq ($(FLAVOR),alpine)
 SMOKE_TAG := $(REGISTRY)/$(IMAGE):$(NODE_MAJOR)
 else
-SMOKE_TAG := $(REGISTRY)/$(IMAGE):$(NODE_MAJOR)-bookworm
+SMOKE_TAG := $(REGISTRY)/$(IMAGE):$(NODE_MAJOR)-$(FLAVOR)
 endif
 
 .PHONY: help build build-all verify plan push shell hub
@@ -20,7 +20,7 @@ help: ## Show available targets
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
 		| awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
 
-build: ## Build one target, host platform only (NODE_MAJOR=26 FLAVOR=alpine)
+build: ## Build one target, host platform only (NODE_MAJOR=26 FLAVOR=alpine|bookworm|full)
 	docker buildx bake $(TARGET) \
 		--set '*.platform=$(PLATFORMS)' \
 		--set '*.output=type=docker'
@@ -31,7 +31,7 @@ build-all: ## Build the whole matrix for the host platform
 
 verify: ## Smoke-test every locally built primary tag
 	@status=0; \
-	for tag in 26 26-bookworm 24 24-bookworm 22 22-bookworm; do \
+	for tag in 26 26-bookworm 26-full 24 24-bookworm 24-full 22 22-bookworm 22-full; do \
 		if docker image inspect "$(REGISTRY)/$(IMAGE):$$tag" >/dev/null 2>&1; then \
 			./scripts/smoke.sh "$(REGISTRY)/$(IMAGE):$$tag" || status=1; \
 		else \

@@ -35,4 +35,4 @@ curl -fsS -X PATCH "https://hub.docker.com/v2/repositories/${repo}/" \
   -H "Authorization: JWT ${jwt}" \
   -H 'Content-Type: application/json' \
   --data "$payload" \
-  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(f"updated {d[\"namespace\"]}/{d[\"name\"]}: {len(d[\"full_description\"])} bytes of description")'
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print("updated {}/{}: {} bytes of description".format(d["namespace"], d["name"], len(d["full_description"])))'

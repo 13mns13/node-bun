@@ -144,11 +144,60 @@ target "node22-bookworm" {
   ]
 }
 
+# ------------------------------------------------------------- Full Debian --
+
+target "node26-full" {
+  inherits = ["common"]
+  args = {
+    NODE_IMAGE   = "node:26.15.0"
+    BUN_IMAGE    = "oven/bun:${BUN_VERSION}-debian"
+    NODE_VERSION = "26.15.0"
+    FLAVOR       = "full (Debian trixie)"
+  }
+  tags = [
+    "${REGISTRY}/${IMAGE}:26.15.0-full",
+    "${REGISTRY}/${IMAGE}:26.15-full",
+    "${REGISTRY}/${IMAGE}:26-full",
+    "${REGISTRY}/${IMAGE}:lts-full",
+  ]
+}
+
+target "node24-full" {
+  inherits = ["common"]
+  args = {
+    NODE_IMAGE   = "node:24.24.0"
+    BUN_IMAGE    = "oven/bun:${BUN_VERSION}-debian"
+    NODE_VERSION = "24.24.0"
+    FLAVOR       = "full (Debian bookworm)"
+  }
+  tags = [
+    "${REGISTRY}/${IMAGE}:24.24.0-full",
+    "${REGISTRY}/${IMAGE}:24.24-full",
+    "${REGISTRY}/${IMAGE}:24-full",
+  ]
+}
+
+target "node22-full" {
+  inherits = ["common"]
+  args = {
+    NODE_IMAGE   = "node:22.24.0"
+    BUN_IMAGE    = "oven/bun:${BUN_VERSION}-debian"
+    NODE_VERSION = "22.24.0"
+    FLAVOR       = "full (Debian bookworm)"
+  }
+  tags = [
+    "${REGISTRY}/${IMAGE}:22.24.0-full",
+    "${REGISTRY}/${IMAGE}:22.24-full",
+    "${REGISTRY}/${IMAGE}:22-full",
+  ]
+}
+
 group "default" {
   targets = [
     "node26-alpine", "node26-bookworm",
     "node24-alpine", "node24-bookworm",
     "node22-alpine", "node22-bookworm",
+    "node26-full", "node24-full", "node22-full",
   ]
 }
 
