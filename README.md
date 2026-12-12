@@ -5,7 +5,7 @@ with the Bun runtime added as one self-contained binary.
 
 Two variants for every Node.js line:
 
-| Variant | Base | Runtime ABI | Compressed |
+| Variant | Base | Runtime ABI | Compressed (per arch) |
 | --- | --- | --- | --- |
 | Alpine | `node:<version>-alpine3.25` | musl | ~105 MB |
 | Bookworm | `node:<version>-bookworm-slim` | glibc | ~129 MB |
@@ -20,22 +20,22 @@ Multi-arch: `linux/amd64`, `linux/arm64`.
 
 ### Node.js 26 — current LTS (26.15.0)
 
-* `26.15.0`, `26.15.0-alpine`, `26.15`, `26.15-alpine`, `26`, `26-alpine`, `lts`, `lts-alpine`, `latest`, `alpine` — Alpine 3.25, 104.7 MB compressed
-* `26.15.0-bookworm`, `26.15-bookworm`, `26-bookworm`, `lts-bookworm` — Debian 12 bookworm-slim, 129.0 MB compressed
+* `26.15.0`, `26.15.0-alpine`, `26.15`, `26.15-alpine`, `26`, `26-alpine`, `lts`, `lts-alpine`, `latest`, `alpine` — Alpine 3.25, 104.7 MB compressed per arch
+* `26.15.0-bookworm`, `26.15-bookworm`, `26-bookworm`, `lts-bookworm` — Debian 12 bookworm-slim, 129.0 MB compressed per arch
 
 ### Node.js 24 — maintenance LTS (24.24.0)
 
-* `24.24.0`, `24.24.0-alpine`, `24.24`, `24.24-alpine`, `24`, `24-alpine` — Alpine 3.25, 104.6 MB compressed
-* `24.24.0-bookworm`, `24.24-bookworm`, `24-bookworm` — Debian 12 bookworm-slim, 125.5 MB compressed
+* `24.24.0`, `24.24.0-alpine`, `24.24`, `24.24-alpine`, `24`, `24-alpine` — Alpine 3.25, 104.6 MB compressed per arch
+* `24.24.0-bookworm`, `24.24-bookworm`, `24-bookworm` — Debian 12 bookworm-slim, 125.5 MB compressed per arch
 
 ### Node.js 22 — maintenance LTS (22.24.0)
 
-* `22.24.0`, `22.24.0-alpine`, `22.24`, `22.24-alpine`, `22`, `22-alpine` — Alpine 3.25, 103.4 MB compressed
-* `22.24.0-bookworm`, `22.24-bookworm`, `22-bookworm` — Debian 12 bookworm-slim, 124.2 MB compressed
+* `22.24.0`, `22.24.0-alpine`, `22.24`, `22.24-alpine`, `22`, `22-alpine` — Alpine 3.25, 103.4 MB compressed per arch
+* `22.24.0-bookworm`, `22.24-bookworm`, `22-bookworm` — Debian 12 bookworm-slim, 124.2 MB compressed per arch
 
 ### All tags
 
-| Tag | Node.js | Bun | Variant | Compressed | Architectures |
+| Tag | Node.js | Bun | Variant | Compressed (per arch) | Architectures |
 | --- | --- | --- | --- | --- | --- |
 | `26.15.0`, `26.15.0-alpine` | 26.15.0 | 1.4.5 | Alpine 3.25 | 104.7 MB | amd64, arm64 |
 | `26.15`, `26.15-alpine` | 26.15.0 | 1.4.5 | Alpine 3.25 | 104.7 MB | amd64, arm64 |
@@ -92,6 +92,10 @@ Why it is small:
 | `node:26` (full Debian, what the old `node-bun` tags were built on) | 479 MB |
 | `node-bun:26-bookworm` | 129 MB |
 | `node-bun:26` / `latest` | 105 MB |
+
+Compressed sizes are per architecture, as measured on the amd64 image. The
+figures on the Docker Hub tags page are the sum over every architecture in the
+tag, so a multi-arch tag shows roughly twice the number above.
 
 ## How to use
 
